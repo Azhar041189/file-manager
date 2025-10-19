@@ -3,11 +3,12 @@
 import { SharedFileViewer } from '@/components/shared-file-viewer';
 
 interface SharedFilePageProps {
-  params: {
+  params: Promise<{
     token: string;
-  };
+  }>;
 }
 
-export default function SharedFilePage({ params }: SharedFilePageProps) {
-  return <SharedFileViewer shareToken={params.token} />;
+export default async function SharedFilePage({ params }: SharedFilePageProps) {
+  const { token } = await params;
+  return <SharedFileViewer shareToken={token} />;
 }

@@ -35,13 +35,25 @@ npm install
 
 2. Set up environment variables:
 ```bash
-cp .env.example .env.local
+cp env.example .env.local
 ```
 
 3. Update the InsForge URL in `.env.local`:
 ```
 NEXT_PUBLIC_INSFORGE_URL=your_insforge_backend_url
 ```
+
+### Development vs Production
+
+**Current Setup (Development Mode):**
+- Uses mock InsForge client for testing
+- All authentication and file operations are simulated
+- Perfect for UI development and testing
+
+**Production Mode:**
+- Replace `insforge` import with `insforgeProduction` in your components
+- Connects to your actual InsForge backend
+- Real authentication and file operations
 
 ### Development
 

@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, createContext, useContext } from 'react';
+import React, { useState, useEffect, createContext, useContext } from 'react';
 import { insforge, User, Profile } from '@/lib/insforge';
 
 interface AuthContextType {
@@ -53,7 +53,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       });
 
       if (error) {
-        return { error: error.message };
+        return { error: (error as any).message || 'An error occurred' };
       }
 
       if (data) {
@@ -76,7 +76,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       });
 
       if (error) {
-        return { error: error.message };
+        return { error: (error as any).message || 'An error occurred' };
       }
 
       if (data) {
@@ -99,7 +99,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       });
 
       if (error) {
-        return { error: error.message };
+        return { error: (error as any).message || 'An error occurred' };
       }
 
       if (data?.url) {
@@ -127,7 +127,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       const { data: profileData, error } = await insforge.auth.setProfile(data);
 
       if (error) {
-        return { error: error.message };
+        return { error: (error as any).message || 'An error occurred' };
       }
 
       if (profileData) {
@@ -140,9 +140,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
   };
 
-  return (
-    <AuthContext.Provider
-      value={{
+  return React.createElement(
+    AuthContext.Provider,
+    {
+      value: {
         user,
         profile,
         loading,
@@ -151,10 +152,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         signInWithOAuth,
         signOut,
         updateProfile,
-      }}
-    >
-      {children}
-    </AuthContext.Provider>
+      }
+    },
+    children
   );
 }
 

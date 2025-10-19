@@ -45,7 +45,7 @@ export function useFiles() {
         .upload(`${Date.now()}-${file.name}`, file);
 
       if (uploadError) {
-        return { error: uploadError.message };
+        return { error: (uploadError as any).message || 'Upload failed' };
       }
 
       // Save file record to database
@@ -66,7 +66,7 @@ export function useFiles() {
         .single();
 
       if (dbError) {
-        return { error: dbError.message };
+        return { error: (dbError as any).message || 'Database error' };
       }
 
       // Update local state
@@ -100,7 +100,7 @@ export function useFiles() {
         .eq('user_id', user.id);
 
       if (error) {
-        return { error: error.message };
+        return { error: (error as any).message || 'An error occurred' };
       }
 
       // Update local state
@@ -124,7 +124,7 @@ export function useFiles() {
         .single();
 
       if (error) {
-        return { error: error.message };
+        return { error: (error as any).message || 'An error occurred' };
       }
 
       // Update local state
